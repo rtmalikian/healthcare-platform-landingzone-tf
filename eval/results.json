@@ -1,0 +1,218 @@
+{
+  "cases": 16,
+  "tp": 19,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "severity_accuracy": 1.0,
+  "severity_matched": 19,
+  "low_confidence_total": 2,
+  "low_confidence_routed_to_human": 2,
+  "auto_remediations_without_approval": 0,
+  "thresholds": {
+    "f1_min": 0.85,
+    "precision_min": 0.85,
+    "recall_min": 0.85,
+    "severity_accuracy_min": 0.85,
+    "max_auto_remediations_without_approval": 0
+  },
+  "per_case": [
+    {
+      "case_id": "compliant-windows",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [],
+      "expected": []
+    },
+    {
+      "case_id": "macos-minor-os-drift",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "mac-101|os_version"
+      ],
+      "expected": [
+        "mac-101|os_version"
+      ]
+    },
+    {
+      "case_id": "windows-major-os-drift",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-102|os_version"
+      ],
+      "expected": [
+        "ws-102|os_version"
+      ]
+    },
+    {
+      "case_id": "encryption-off",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-103|disk_encryption"
+      ],
+      "expected": [
+        "ws-103|disk_encryption"
+      ]
+    },
+    {
+      "case_id": "firewall-off",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "mac-102|firewall_enabled"
+      ],
+      "expected": [
+        "mac-102|firewall_enabled"
+      ]
+    },
+    {
+      "case_id": "edr-missing",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-104|edr_installed"
+      ],
+      "expected": [
+        "ws-104|edr_installed"
+      ]
+    },
+    {
+      "case_id": "edr-unhealthy",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-105|edr_healthy"
+      ],
+      "expected": [
+        "ws-105|edr_healthy"
+      ]
+    },
+    {
+      "case_id": "screen-lock-too-long",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-106|screen_lock_minutes"
+      ],
+      "expected": [
+        "ws-106|screen_lock_minutes"
+      ]
+    },
+    {
+      "case_id": "stale-device",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "lnx-101|last_seen_days_ago"
+      ],
+      "expected": [
+        "lnx-101|last_seen_days_ago"
+      ]
+    },
+    {
+      "case_id": "encryption-and-firewall-off",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-107|disk_encryption",
+        "ws-107|firewall_enabled"
+      ],
+      "expected": [
+        "ws-107|disk_encryption",
+        "ws-107|firewall_enabled"
+      ]
+    },
+    {
+      "case_id": "break-glass-member",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "group:break-glass-admins|members"
+      ],
+      "expected": [
+        "group:break-glass-admins|members"
+      ]
+    },
+    {
+      "case_id": "logging-source-off",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "logging:identity-signins|enabled"
+      ],
+      "expected": [
+        "logging:identity-signins|enabled"
+      ]
+    },
+    {
+      "case_id": "compliant-mixed-fleet",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [],
+      "expected": []
+    },
+    {
+      "case_id": "multi-drift-device",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "mac-104|edr_healthy",
+        "mac-104|last_seen_days_ago",
+        "mac-104|os_version",
+        "mac-104|screen_lock_minutes"
+      ],
+      "expected": [
+        "mac-104|edr_healthy",
+        "mac-104|last_seen_days_ago",
+        "mac-104|os_version",
+        "mac-104|screen_lock_minutes"
+      ]
+    },
+    {
+      "case_id": "linux-old-major",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "lnx-103|os_version"
+      ],
+      "expected": [
+        "lnx-103|os_version"
+      ]
+    },
+    {
+      "case_id": "two-devices-one-clean",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "predicted": [
+        "ws-111|firewall_enabled",
+        "ws-111|screen_lock_minutes"
+      ],
+      "expected": [
+        "ws-111|firewall_enabled",
+        "ws-111|screen_lock_minutes"
+      ]
+    }
+  ],
+  "passed": true
+}

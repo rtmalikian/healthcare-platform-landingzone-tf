@@ -1,0 +1,160 @@
+=== terraform version ===
+Terraform v1.9.8
+on linux_amd64
+
+=== terraform fmt -check -recursive ===
+FMT CHECK PASS
+
+=== terraform validate ===
+Success! The configuration is valid.
+
+
+=== terraform plan (summary) ===
+Terraform will perform the following actions:
+Plan: 10 to add, 0 to change, 0 to destroy.
+              + cidr     = "10.42.2.0/24"
+              + tier     = "public"
+            },
+        ]
+    }
+
+=== terraform apply ===
+      "az_index" = 2
+      "cidr" = "10.42.22.0/24"
+      "tier" = "data"
+    },
+  ]
+  "private" = [
+    {
+      "az_index" = 0
+      "cidr" = "10.42.30.0/24"
+      "tier" = "private"
+    },
+    {
+      "az_index" = 1
+      "cidr" = "10.42.31.0/24"
+      "tier" = "private"
+    },
+    {
+      "az_index" = 2
+      "cidr" = "10.42.32.0/24"
+      "tier" = "private"
+    },
+  ]
+  "public" = [
+    {
+      "az_index" = 0
+      "cidr" = "10.42.0.0/24"
+      "tier" = "public"
+    },
+    {
+      "az_index" = 1
+      "cidr" = "10.42.1.0/24"
+      "tier" = "public"
+    },
+    {
+      "az_index" = 2
+      "cidr" = "10.42.2.0/24"
+      "tier" = "public"
+    },
+  ]
+}
+
+=== terraform output ===
+artifact_files = [
+  "./artifacts/landing-zone-manifest.json",
+  "./artifacts/networking-subnet-plan.json",
+  "./artifacts/identity-policy.json",
+  "./artifacts/device-compliance-policy.json",
+  "./artifacts/audit-logging-config.json",
+]
+audit_log_config = {
+  "alert_on" = [
+    "break-glass-activation",
+    "compliance-policy-change",
+    "audit-sink-failure",
+  ]
+  "clause" = "logging.audit.enabled"
+  "config_id" = "care-platform-prod-audit-logging"
+  "environment" = "prod"
+  "platform" = "care-platform"
+  "retention_days" = 400
+  "sinks" = [
+    {
+      "encryption" = "kms"
+      "name" = "immutable-audit-store"
+      "type" = "worm"
+    },
+    {
+      "encryption" = "tls"
+      "name" = "siem-forward"
+      "type" = "syslog-tls"
+    },
+  ]
+  "sources" = [
+    {
+      "clause" = "logging.audit.identity"
+      "enabled" = true
+      "name" = "identity-signins"
+    },
+    {
+      "clause" = "logging.audit.device_compliance"
+      "enabled" = true
+      "name" = "device-compliance"
+    },
+    {
+      "clause" = "logging.audit.platform_api"
+      "enabled" = true
+      "name" = "platform-api"
+    },
+    {
+      "clause" = "logging.audit.break_glass"
+      "enabled" = true
+      "name" = "break-glass-activations"
+    },
+  ]
+  "tags" = tomap({
+    "data_class" = "phi-adjacent-platform"
+    "environment" = "prod"
+    "managed_by" = "terraform"
+    "platform" = "care-platform"
+    "region" = "us-west-2"
+  })
+}
+
+=== artifacts ===
+total 20K
+-rw-r----- 1 root root  855 Dec 19 15:22 audit-logging-config.json
+-rw-r----- 1 root root 1.5K Dec 19 15:22 device-compliance-policy.json
+-rw-r----- 1 root root 1.8K Dec 19 15:22 identity-policy.json
+-rw-r----- 1 root root 2.0K Dec 19 15:22 landing-zone-manifest.json
+-rw-r----- 1 root root  865 Dec 19 15:22 networking-subnet-plan.json
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+=== terraform apply (idempotent re-run) ===
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+First apply created 10 resources (Plan: 10 to add, 0 to change, 0 to destroy) and wrote 5 artifacts under artifacts/.
+
+=== pytest ===
+......................                                                   [100%]
+22 passed in 0.29s
+
+=== eval (terraform-rendered policies) ===
+{
+  "cases": 16,
+  "tp": 19,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "severity_accuracy": 1.0,
+  "low_confidence_total": 2,
+  "low_confidence_routed_to_human": 2,
+  "auto_remediations_without_approval": 0,
+  "passed": true
+}
+
+=== analyze risky (no approval, remediation blocked) ===
+findings: 5 {'critical': 3, 'high': 2}
+remediation: blocked auto_remediated: 0

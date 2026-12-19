@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+.venv/
+.tools/
+__pycache__/
+.pytest_cache/
+artifacts/*.jsonl
+*.pyc

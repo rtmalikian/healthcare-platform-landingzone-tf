@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "snap-risky-001",
+  "devices": [
+    {
+      "device_id": "ws-003",
+      "platform": "windows",
+      "os_version": "10.0.22631",
+      "disk_encryption": false,
+      "firewall_enabled": false,
+      "edr_installed": false,
+      "edr_healthy": false,
+      "screen_lock_minutes": 5,
+      "last_seen_days_ago": 1
+    }
+  ],
+  "group_memberships": {
+    "break-glass-admins": [
+      "former-admin@example.org"
+    ]
+  },
+  "logging": {
+    "sources": {
+      "identity-signins": false,
+      "platform-api": true
+    }
+  }
+}

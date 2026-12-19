@@ -1,0 +1,1 @@
+{"finding_id": "example", "resource": "lnx-002", "field": "last_seen_days_ago", "verdict": "accepted_risk", "reviewer": "platform-team", "note": "Device is a spare held in storage."}

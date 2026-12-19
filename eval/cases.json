@@ -1,0 +1,587 @@
+{
+  "dataset": "labeled-drift-cases",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "compliant-windows",
+      "observed": {
+        "snapshot_id": "c01",
+        "devices": [
+          {
+            "device_id": "ws-101",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": []
+    },
+    {
+      "case_id": "macos-minor-os-drift",
+      "observed": {
+        "snapshot_id": "c02",
+        "devices": [
+          {
+            "device_id": "mac-101",
+            "platform": "macos",
+            "os_version": "14.0",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "mac-101",
+          "field": "os_version",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "case_id": "windows-major-os-drift",
+      "observed": {
+        "snapshot_id": "c03",
+        "devices": [
+          {
+            "device_id": "ws-102",
+            "platform": "windows",
+            "os_version": "6.1.7601",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-102",
+          "field": "os_version",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "case_id": "encryption-off",
+      "observed": {
+        "snapshot_id": "c04",
+        "devices": [
+          {
+            "device_id": "ws-103",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": false,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-103",
+          "field": "disk_encryption",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "case_id": "firewall-off",
+      "observed": {
+        "snapshot_id": "c05",
+        "devices": [
+          {
+            "device_id": "mac-102",
+            "platform": "macos",
+            "os_version": "14.5",
+            "disk_encryption": true,
+            "firewall_enabled": false,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "mac-102",
+          "field": "firewall_enabled",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "case_id": "edr-missing",
+      "observed": {
+        "snapshot_id": "c06",
+        "devices": [
+          {
+            "device_id": "ws-104",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": false,
+            "edr_healthy": false,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-104",
+          "field": "edr_installed",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "case_id": "edr-unhealthy",
+      "observed": {
+        "snapshot_id": "c07",
+        "devices": [
+          {
+            "device_id": "ws-105",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": false,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-105",
+          "field": "edr_healthy",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "case_id": "screen-lock-too-long",
+      "observed": {
+        "snapshot_id": "c08",
+        "devices": [
+          {
+            "device_id": "ws-106",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 30,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-106",
+          "field": "screen_lock_minutes",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "case_id": "stale-device",
+      "observed": {
+        "snapshot_id": "c09",
+        "devices": [
+          {
+            "device_id": "lnx-101",
+            "platform": "linux",
+            "os_version": "22.04",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 90
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "lnx-101",
+          "field": "last_seen_days_ago",
+          "severity": "low"
+        }
+      ]
+    },
+    {
+      "case_id": "encryption-and-firewall-off",
+      "observed": {
+        "snapshot_id": "c10",
+        "devices": [
+          {
+            "device_id": "ws-107",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": false,
+            "firewall_enabled": false,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-107",
+          "field": "disk_encryption",
+          "severity": "critical"
+        },
+        {
+          "resource": "ws-107",
+          "field": "firewall_enabled",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "case_id": "break-glass-member",
+      "observed": {
+        "snapshot_id": "c11",
+        "devices": [
+          {
+            "device_id": "ws-108",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": [
+            "x@example.org"
+          ]
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "group:break-glass-admins",
+          "field": "members",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "case_id": "logging-source-off",
+      "observed": {
+        "snapshot_id": "c12",
+        "devices": [
+          {
+            "device_id": "ws-109",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": false
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "logging:identity-signins",
+          "field": "enabled",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "case_id": "compliant-mixed-fleet",
+      "observed": {
+        "snapshot_id": "c13",
+        "devices": [
+          {
+            "device_id": "mac-103",
+            "platform": "macos",
+            "os_version": "15.0",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          },
+          {
+            "device_id": "lnx-102",
+            "platform": "linux",
+            "os_version": "24.04",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": []
+    },
+    {
+      "case_id": "multi-drift-device",
+      "observed": {
+        "snapshot_id": "c14",
+        "devices": [
+          {
+            "device_id": "mac-104",
+            "platform": "macos",
+            "os_version": "14.1",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": false,
+            "screen_lock_minutes": 20,
+            "last_seen_days_ago": 45
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "mac-104",
+          "field": "os_version",
+          "severity": "medium"
+        },
+        {
+          "resource": "mac-104",
+          "field": "edr_healthy",
+          "severity": "high"
+        },
+        {
+          "resource": "mac-104",
+          "field": "screen_lock_minutes",
+          "severity": "medium"
+        },
+        {
+          "resource": "mac-104",
+          "field": "last_seen_days_ago",
+          "severity": "low"
+        }
+      ]
+    },
+    {
+      "case_id": "linux-old-major",
+      "observed": {
+        "snapshot_id": "c15",
+        "devices": [
+          {
+            "device_id": "lnx-103",
+            "platform": "linux",
+            "os_version": "20.04",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "lnx-103",
+          "field": "os_version",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "case_id": "two-devices-one-clean",
+      "observed": {
+        "snapshot_id": "c16",
+        "devices": [
+          {
+            "device_id": "ws-110",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": true,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 5,
+            "last_seen_days_ago": 1
+          },
+          {
+            "device_id": "ws-111",
+            "platform": "windows",
+            "os_version": "10.0.22631",
+            "disk_encryption": true,
+            "firewall_enabled": false,
+            "edr_installed": true,
+            "edr_healthy": true,
+            "screen_lock_minutes": 15,
+            "last_seen_days_ago": 1
+          }
+        ],
+        "group_memberships": {
+          "break-glass-admins": []
+        },
+        "logging": {
+          "sources": {
+            "identity-signins": true
+          }
+        }
+      },
+      "expected_findings": [
+        {
+          "resource": "ws-111",
+          "field": "firewall_enabled",
+          "severity": "high"
+        },
+        {
+          "resource": "ws-111",
+          "field": "screen_lock_minutes",
+          "severity": "medium"
+        }
+      ]
+    }
+  ]
+}

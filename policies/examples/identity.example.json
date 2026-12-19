@@ -1,0 +1,52 @@
+{
+  "policy_id": "care-platform-prod-identity",
+  "groups": {
+    "clinical-staff": {
+      "description": "Clinical staff with access to care delivery applications.",
+      "roles": [
+        "care-app.user"
+      ],
+      "mfa_required": true
+    },
+    "platform-engineers": {
+      "description": "Engineers who operate the platform.",
+      "roles": [
+        "platform.operator"
+      ],
+      "mfa_required": true
+    },
+    "security-auditors": {
+      "description": "Read-only access to audit logs.",
+      "roles": [
+        "audit.reader"
+      ],
+      "mfa_required": true
+    },
+    "break-glass-admins": {
+      "description": "Emergency access. Membership is normally empty.",
+      "roles": [
+        "platform.admin"
+      ],
+      "mfa_required": true,
+      "max_members": 0
+    }
+  },
+  "conditional_access": [
+    {
+      "id": "CA-001",
+      "clause": "identity.conditional_access.mfa_for_phi",
+      "description": "Require MFA and a compliant device for patient data apps.",
+      "conditions": {
+        "applications": [
+          "care-app"
+        ]
+      },
+      "controls": {
+        "grant": [
+          "mfa",
+          "compliant_device"
+        ]
+      }
+    }
+  ]
+}
